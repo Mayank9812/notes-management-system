@@ -1,62 +1,39 @@
 import axios from "axios";
-
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-import {
-  useNavigate,
-} from "react-router-dom";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export default function Register() {
+  const navigate = useNavigate();
 
-  const navigate =
-    useNavigate();
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+  });
 
-  const [form, setForm] =
-    useState({
-      name: "",
-      email: "",
-      password: "",
-    });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  const handleSubmit =
-    async (e) => {
+    try {
+      await axios.post(`${API_URL}/api/auth/register`, form);
 
-      e.preventDefault();
+      alert("Registered Successfully");
 
-      try {
-
-        await axios.post(
-          "http://localhost:5000/api/auth/register",
-          form
-        );
-
-        alert(
-          "Registered Successfully"
-        );
-
-        navigate("/");
-
-      } catch (err) {
-
-        alert(
-          err.response.data.message
-        );
-      }
-    };
+      navigate("/");
+    } catch (err) {
+      alert(err.response?.data?.message || "Registration Failed");
+    }
+  };
 
   return (
     <div className="min-h-screen flex justify-center items-center bg-gray-100">
-
       <form
-        onSubmit={
-          handleSubmit
-        }
+        onSubmit={handleSubmit}
         className="bg-white p-6 rounded shadow w-80"
       >
-
-        <h1 className="text-2xl font-bold mb-5 text-center">
-          Register
-        </h1>
+        <h1 className="text-2xl font-bold mb-5 text-center">Register</h1>
 
         <input
           type="text"
@@ -65,8 +42,7 @@ export default function Register() {
           onChange={(e) =>
             setForm({
               ...form,
-              name:
-                e.target.value,
+              name: e.target.value,
             })
           }
         />
@@ -78,8 +54,7 @@ export default function Register() {
           onChange={(e) =>
             setForm({
               ...form,
-              email:
-                e.target.value,
+              email: e.target.value,
             })
           }
         />
@@ -91,8 +66,7 @@ export default function Register() {
           onChange={(e) =>
             setForm({
               ...form,
-              password:
-                e.target.value,
+              password: e.target.value,
             })
           }
         />
@@ -106,14 +80,11 @@ export default function Register() {
 
         <button
           type="button"
-          onClick={() =>
-            navigate("/")
-          }
+          onClick={() => navigate("/")}
           className="bg-gray-500 text-white w-full py-2 rounded mt-3"
         >
           Go To Login
         </button>
-
       </form>
     </div>
   );
